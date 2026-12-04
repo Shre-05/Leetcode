@@ -98,14 +98,12 @@ class MinCostClimbingStairsSolution{
     }
 
     public int usingSpcaeOptimization(int[]arr,int n){
-        if(n==0||n==1){
-            return arr[n];
-        }
-        int prev2=arr[0];
-        int prev=arr[1];
+    
+        int prev2=0;
+        int prev=0;
 
-        for(int i=2;i<n;i++){
-            int curr=arr[i]+Math.min(prev,prev2);
+        for(int i=2;i<=n;i++){
+            int curr=Math.min(prev+arr[i-1],prev2+arr[i-2]);
             prev2=prev;
             prev=curr;
         }
